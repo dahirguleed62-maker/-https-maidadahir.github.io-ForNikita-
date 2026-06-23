@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>For Nikita</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ff9acb);
+color:white;
+overflow-x:hidden;
+}
+
+/* LOCK SCREEN */
+#lock{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ff7fb0,#ff2f7a);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+text-align:center;
+padding:20px;
+}
+
+#lock h1{
+font-family:"Great Vibes",cursive;
+font-size:60px;
+margin-bottom:10px;
+}
+
+#lock input{
+padding:12px;
+border:none;
+border-radius:10px;
+text-align:center;
+font-size:18px;
+outline:none;
+}
+
+#lock button{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+background:white;
+color:#ff2f7a;
+font-weight:bold;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+}
+
+h1{
+font-family:"Great Vibes",cursive;
+font-size:70px;
+margin:0;
+}
+
+h2{
+font-size:40px;
+}
+
+p{
+max-width:700px;
+font-size:18px;
+line-height:1.8;
+}
+
+button.main{
+margin-top:25px;
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff2f7a;
+font-weight:bold;
+cursor:pointer;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall linear infinite;
+opacity:0.7;
+}
+
+@keyframes fall{
+to{ transform:translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lock">
+<h1>For Nikita</h1>
+<p>Enter password to open</p>
+
+<input type="password" id="pass" placeholder="Password"/>
+<button onclick="checkPass()">Open</button>
+</div>
+
+<!-- CONTENT -->
+<section>
+<h1>Hi Nikita ❤️</h1>
+<p>Six months with you feels like a beautiful dream I never want to end.</p>
+
+<button class="main" onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+Open My Heart
+</button>
+</section>
+
+<section id="letter">
+<h2>Letter from Maida 💌</h2>
+<p>
+Dear Nikita,<br><br>
+These six months with you have meant so much to me.<br>
+Even with distance, you make me feel close, safe, and loved.<br><br>
+
+I hope one day we won’t have to count miles anymore.<br><br>
+
+Love,<br>
+Maida ❤️
+</p>
+</section>
+
+<script>
+function checkPass(){
+let input = document.getElementById("pass").value.trim();
+
+if(input === "6767"){
+document.getElementById("lock").style.display = "none";
+}else{
+alert("Wrong password. Try again ❤️");
+}
+}
+
+/* hearts */
+function createHeart(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤";
+heart.style.left = Math.random()*100 + "vw";
+heart.style.animationDuration = (Math.random()*4+3) + "s";
+heart.style.fontSize = (Math.random()*18+10) + "px";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+}
+setInterval(createHeart,250);
+</script>
+
+</body>
+</html>
